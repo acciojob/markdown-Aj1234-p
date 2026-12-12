@@ -5,7 +5,7 @@ function MarkDownEditor({inputText,onChange, previewText, isLoading}){
   return (
     <>
         <div className='textarea'>
-           <input type="text" value={inputText} onChange={onChange} placeholder="Write markdown here...."/> 
+           <textarea type="text" value={inputText} onChange={onChange} placeholder="Write markdown here...."/> 
         </div>
         <div className='preview'>
             {isLoading && <p>Updating...</p> }
