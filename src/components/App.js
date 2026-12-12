@@ -1,26 +1,23 @@
 import { useState,useEffect } from 'react'
-import '../styles.css';
+import './style.css';
 import MarkDownEditor from './MarkDownEditor'
 function App() {
   const [inputText,setInputText] = useState("");
   const [previewText,setPreviewText] = useState("");
-  const [isLoading,setLoading] = useState(true);
+  const [isLoading,setLoading] = useState(false);
   function handleInput(e){
-      setLoading(true);
+      setLoading(false);
       setInputText(e.target.value);
   }
 
   useEffect(()=>{
-      let text = "";
-      function convertedText(inputtedText){
-          for(let ch of inputtedText){
-            text+=ch;
-          }
-          setLoading(false);
-          setPreviewText(text);
-      }
-      convertedText(inputText);
-  },[inputText.length]);
+      setLoading(true);
+      const id = setTimeout(()=>{
+        setPreviewText(inputText)
+        setLoading(false);
+      },500)
+      return ()=> clearTimeout(id);
+  },[inputText]);
   return(
     <>
       <div className='app'>

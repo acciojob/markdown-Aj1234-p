@@ -1,15 +1,15 @@
-import '../styles.css';
+import Markdown from "react-markdown"
+import remarkGfm from "remark-gfm"
+import './style.css';
 function MarkDownEditor({inputText,onChange, previewText, isLoading}){
   return (
     <>
         <div className='textarea'>
-           <input type="text" value={inputText} onChange={onChange}/> 
+           <input type="text" value={inputText} onChange={onChange} placeholder="Write markdown here...."/> 
         </div>
         <div className='preview'>
-            {
-              !isLoading ?
-              <p>{previewText}</p> : <p>Loading....</p>
-            }
+            {isLoading && <p>Updating...</p> }
+          <Markdown remarkPlugins = {[remarkGfm]}>{previewText}</Markdown>
         </div>
     </>
   )
